@@ -1,0 +1,99 @@
+{% extends 'portal/base.html' %}
+{% load static %}
+
+{% block title %}Sign In | Member Portal{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper" aria-labelledby="login-heading">
+    <div class="card auth-card">
+        <div class="card-header">
+            <h1 id="login-heading">Sign in to your account</h1>
+            <p class="subtitle">Enter your credentials to view your portal dashboard.</p>
+        </div>
+
+        {% if messages %}
+            <div class="status-messages" role="status" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-info">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div
+            id="form-error-banner"
+            class="alert alert-error{% if not form.non_field_errors %} is-hidden{% endif %}"
+            role="alert"
+            aria-live="assertive"
+        >
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <form id="login-form" method="post" action="{% url 'portal:login' %}" novalidate>
+            {% csrf_token %}
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <div class="form-group{% if form.username.errors %} has-error{% endif %}">
+                <label for="id_username">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    value="{{ form.username.value|default_if_none:'' }}"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    maxlength="150"
+                    required
+                    aria-describedby="username-error"
+                    {% if form.username.errors %}aria-invalid="true"{% endif %}
+                >
+                <div id="username-error" class="field-error" aria-live="polite">
+                    {% for error in form.username.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group{% if form.password.errors %} has-error{% endif %}">
+                <label for="id_password">Password</label>
+                <div class="password-field">
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        autocomplete="current-password"
+                        required
+                        aria-describedby="password-error"
+                        {% if form.password.errors %}aria-invalid="true"{% endif %}
+                    >
+                    <button
+                        type="button"
+                        id="toggle-password"
+                        class="password-toggle"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+                </div>
+                <div id="password-error" class="field-error" aria-live="polite">
+                    {% for error in form.password.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="submit" id="login-submit" class="btn btn-primary btn-block">
+                Sign in
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/login.js' %}" defer></script>
+{% endblock %}

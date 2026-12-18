@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Member Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="{% url 'portal:home' %}">
+                    <span class="brand-mark" aria-hidden="true">MP</span>
+                    <span class="brand-text">Member Portal</span>
+                </a>
+                {% block header_actions %}{% endblock %}
+            </div>
+        </header>
+
+        <main class="site-main">
+            <div class="container">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>Built with Django &middot; Session-authenticated portal</p>
+            </div>
+        </footer>
+    </div>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

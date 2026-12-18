@@ -1,0 +1,77 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Home | Member Portal{% endblock %}
+
+{% block header_actions %}
+<div class="header-user">
+    <span class="user-pill">Signed in as <strong>{{ user_details.username }}</strong></span>
+    <form method="post" action="{% url 'portal:logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary">Log out</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="dashboard" aria-labelledby="home-heading">
+    <div class="card welcome-card">
+        <div class="welcome-content">
+            <p class="eyebrow">Authenticated Session</p>
+            <h1 id="home-heading">
+                Welcome back, {% if user_details.full_name %}{{ user_details.full_name }}{% else %}{{ user_details.username }}{% endif %}
+            </h1>
+            <p class="subtitle">
+                Your account details below are loaded directly from the portal database.
+            </p>
+        </div>
+        <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            {% if user_details.is_active %}Active Account{% else %}Inactive Account{% endif %}
+        </div>
+    </div>
+
+    <div class="card details-card">
+        <div class="section-header">
+            <h2>Account Details</h2>
+        </div>
+
+        <dl class="details-grid">
+            <div class="detail-item">
+                <dt>Username</dt>
+                <dd>{{ user_details.username }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Email Address</dt>
+                <dd>{% if user_details.email %}{{ user_details.email }}{% else %}<span class="muted">Not provided</span>{% endif %}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Date Joined</dt>
+                <dd>{{ user_details.date_joined|date:"F j, Y, g:i a T" }}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Last Login</dt>
+                <dd>
+                    {% if user_details.last_login %}
+                        {{ user_details.last_login|date:"F j, Y, g:i a T" }}
+                    {% else %}
+                        <span class="muted">First login</span>
+                    {% endif %}
+                </dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Full Name</dt>
+                <dd>{% if user_details.full_name %}{{ user_details.full_name }}{% else %}<span class="muted">Not provided</span>{% endif %}</dd>
+            </div>
+
+            <div class="detail-item">
+                <dt>Role</dt>
+                <dd>{% if user_details.is_staff %}Staff Member{% else %}Standard Member{% endif %}</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+{% endblock %}
